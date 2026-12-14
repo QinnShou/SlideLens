@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="466" viewBox="0 0 960 466" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">SlideLens 映页处理流程</title>
+  <desc id="desc">照片经四角定位、透视校正和画面增强后，Scan 输出 JPG。Lab 继续用两个 OCR 模型核对文字，按行选择重绘或保留底图，导出可搜索的 PDF 和部分文字可编辑的 PPTX。用户可逐页校对后再次导出。</desc>
+  <defs>
+    <style>
+      text { font-family: "Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif; font-size:17px; fill:#41576a }
+      .head { font-size:22px; font-weight:700; fill:#142f43 }
+      .scan { fill:#006b59; font-weight:700 }
+      .lab { fill:#344db2; font-weight:700 }
+      .route { fill:none; stroke:#007963; stroke-width:2.5; marker-end:url(#arrow) }
+      .branch { stroke:#405cc1; marker-end:url(#blue) }
+    </style>
+    <marker id="arrow" markerWidth="6" markerHeight="8" refX="5" refY="4" orient="auto"><path fill="#007963" d="M0 1 6 4 0 7Z"/></marker>
+    <marker id="blue" markerWidth="6" markerHeight="8" refX="5" refY="4" orient="auto"><path fill="#405cc1" d="M0 1 6 4 0 7Z"/></marker>
+    <g id="photo">
+      <rect width="152" height="102" rx="5" fill="#263d52"/>
+      <path fill="#d1e5f7" d="M13 19 137 8 141 92 20 84Z"/>
+      <path stroke="#4c6882" stroke-width="6" d="M28 33 95 29"/>
+      <path stroke="#839db5" stroke-width="4" d="M30 46 72 45M31 57H66M32 68 62 69"/>
+      <path fill="#4e86aa" d="M84 71 83 59H94L95 72ZM100 72 99 50 110 49 111 73ZM116 73 115 39 126 38 128 74Z"/>
+    </g>
+  </defs>
+  <path fill="#f6faf9" d="M0 0H960V466H0Z"/>
+  <path fill="#eef2ff" d="M0 236H960V466H0Z"/>
+  <use xlink:href="#photo" x="34" y="32"/>
+  <g transform="translate(260 32)">
+    <use xlink:href="#photo"/>
+    <path fill="none" stroke="#10df9a" stroke-width="3" d="M13 19 137 8 141 92 20 84Z"/>
+    <g fill="white" stroke="#008767" stroke-width="3">
+      <circle cx="13" cy="19" r="5"/><circle cx="137" cy="8" r="5"/>
+      <circle cx="141" cy="92" r="5"/><circle cx="20" cy="84" r="5"/>
+    </g>
+  </g>
+  <g transform="translate(474 34)">
+    <rect width="176" height="99" rx="3" fill="white" stroke="#007963" stroke-width="2"/>
+    <path stroke="#142f43" stroke-width="8" d="M17 22H112"/>
+    <path stroke="#537083" stroke-width="5" d="M17 42H81M17 58H73M17 74H65"/>
+    <path fill="#008872" d="M97 81V63H111V81ZM119 81V50H133V81ZM141 81V36H155V81Z"/>
+  </g>
+  <path class="route" d="M198 83H245"/><path class="route" d="M424 83H460"/>
+  <path class="route" d="M663 83H753"/>
+  <g text-anchor="middle">
+    <text class="head" x="110" y="170">导入照片</text>
+    <text x="110" y="199">单张或整个文件夹</text>
+    <text class="head" x="336" y="170">定位四角</text>
+    <text x="336" y="199">检测投影边界</text>
+    <text class="head" x="562" y="170">校正画面</text>
+    <text x="562" y="199">拉正透视，增强画质</text>
+  </g>
+  <text class="scan" x="778" y="56">Scan</text>
+  <text class="head" x="778" y="92">JPG 图片</text>
+  <text x="778" y="124">附边界预览图</text>
+  <path class="route branch" d="M704 83V224Q704 246 682 246H78Q56 246 56 268V287"/>
+  <circle cx="704" cy="83" r="5" fill="#405cc1"/>
+  <text class="head lab" x="83" y="282">Lab</text>
+  <text x="136" y="282">在校正图上继续识别文字</text>
+  <text class="head" x="36" y="332">双模型核对</text>
+  <text x="36" y="364">PP-OCRv4 检测并首读</text>
+  <text x="36" y="392">PP-OCRv3 复读同一行</text>
+  <path class="route branch" d="M245 325H300"/>
+  <text class="head" x="324" y="332">逐行处理</text>
+  <text x="324" y="364">高分且一致的中文行可重绘</text>
+  <text x="324" y="392">其余保留原图</text>
+  <path class="route branch" d="M568 325H631"/>
+  <text class="head" x="656" y="332">导出讲义</text>
+  <text class="lab" x="656" y="364">PDF</text><text x="725" y="364">可搜索识别出的文字</text>
+  <text class="lab" x="656" y="392">PPTX</text><text x="725" y="392">可编辑重绘的文字</text>
+  <path class="route branch" stroke-dasharray="6 5" d="M748 407V421Q748 436 733 436H604"/>
+  <text class="lab" x="397" y="442">可选 · 校改后重新导出</text>
+  <path class="route branch" stroke-dasharray="6 5" d="M383 436H361Q346 436 346 421V408"/>
+</svg>

@@ -1,0 +1,8 @@
+interface:
+  display_name: "SlideLens 映页"
+  short_description: "Rectify photographed slides and remove projector flicker"
+  brand_color: "#2563EB"
+  default_prompt: "Use $slidelens to turn these angled presentation photos into readable front views and reduce flicker bands."
+
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,78 @@
+name: build desktop release
+
+on:
+  push:
+    tags:
+      - "v*"
+      - "!v2.0.0" # This release ships the separately tested Scan and Lab portable builds.
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            artifact: SlideLens-Windows-x64
+            archive: SlideLens-Windows-x64.zip
+          - os: macos-15
+            artifact: SlideLens-macOS-Apple-Silicon
+            archive: SlideLens-macOS-Apple-Silicon.zip
+          - os: macos-15-intel
+            artifact: SlideLens-macOS-Intel
+            archive: SlideLens-macOS-Intel.zip
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install build dependencies
+        run: python -m pip install -r requirements.txt pyinstaller
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+        env:
+          PYTHONPATH: src
+      - name: Build desktop application
+        run: >-
+          python -m PyInstaller
+          --noconfirm
+          --clean
+          --windowed
+          --name SlideLens
+          --additional-hooks-dir packaging
+          --hidden-import pillow_heif
+          src/slidelens_gui.py
+      - name: Package Windows application
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: Compress-Archive -Path dist/SlideLens -DestinationPath "${{ matrix.archive }}"
+      - name: Package macOS application
+        if: runner.os == 'macOS'
+        run: ditto -c -k --sequesterRsrc --keepParent dist/SlideLens.app "${{ matrix.archive }}"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.artifact }}
+          path: ${{ matrix.archive }}
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: release-assets
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: release-assets/*.zip

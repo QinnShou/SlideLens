@@ -1,0 +1,15 @@
+SlideLens 映页  |  Windows x64
+
+先解压整个文件夹，再把一张照片、多张照片或整个文件夹拖到 Scan.cmd 上。
+也可以把照片放入 Inbox，双击 Scan.cmd。原照片不会被修改。
+
+处理 HEIC 或 HEIF 照片前，请先联网双击一次 Enable-HEIC.cmd。
+它会从 PyPI 下载并校验解码组件。安装后即可离线处理。
+
+打开 Results 里最新的文件夹。
+  V3      增强后的照片，保留原来的文字笔画。
+  V4      尝试把辨认清楚的中文重新排印。缺少微软雅黑时只生成 V3。
+  Review  查看绿色边界框和复核清单，核对数字、姓名和模糊的字。
+
+如果下载的是 Lab 版，把照片拖到 Lab.cmd 上即可生成 PDF 和 PowerPoint。
+打开 Jobs 最新任务中的 export- 开头的文件夹查看结果。

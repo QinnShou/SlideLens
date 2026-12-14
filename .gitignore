@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+build/
+dist/
+*.spec
+
+# Editors and operating systems
+.DS_Store
+.idea/
+.vscode/
+
+# Generated output
+corrected/
+*_corrected.*
+*_corners.*
+
+# Photos are private by default. Add a sanitized sample explicitly with git add -f.
+*.jpg
+*.jpeg
+*.png
+*.bmp
+*.tif
+*.tiff
+*.webp
+*.heic
+*.heif
+
+*_v3.json
+*_v4.json
+*-proof.json
+Inbox/
+Jobs/
+Results/
+runtime/
+*.onnx
+*.whl
+*.zip

@@ -1,0 +1,4 @@
+interface:
+  display_name: "SlideLens 映页 · 扫描复核"
+  short_description: "按照片编号审查投影扫描结果，手调透视和文字并保存可回退版本"
+  default_prompt: "用 $ppt-scan-review 对照原片审查扫描结果，预览调整前后的差异并列出仍需复核的页面。"
